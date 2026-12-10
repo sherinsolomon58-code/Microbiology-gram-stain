@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#49318d">
+  <title>Gram Stain Identifier</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand-mark">🧫</div>
+    <div>
+      <p class="eyebrow">MICROBIOLOGY LEARNING TOOL</p>
+      <h1>Gram Stain Identifier</h1>
+      <p class="subtitle">Explore the colour difference between Gram-positive and Gram-negative bacteria.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro panel">
+      <h2>How to use</h2>
+      <p>Upload a Gram-stained microscope image, or load an example image. The app samples image colours and estimates which stain colour is more prominent.</p>
+      <div class="legend">
+        <span><i class="dot purple"></i><b>Purple / violet</b> — Gram-positive</span>
+        <span><i class="dot pink"></i><b>Pink / red</b> — Gram-negative</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>1. Add a microscope image</h2>
+      <label class="upload-box" for="imageInput">
+        <span class="upload-icon">＋</span>
+        <strong>Choose an image</strong>
+        <small>JPG, PNG or WEBP</small>
+      </label>
+      <input id="imageInput" type="file" accept="image/*" hidden>
+      <div class="button-row">
+        <button id="demoPositive" class="btn secondary" type="button">Load purple example</button>
+        <button id="demoNegative" class="btn secondary" type="button">Load pink example</button>
+        <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+      </div>
+      <p id="fileName" class="muted" aria-live="polite">No image selected.</p>
+    </section>
+
+    <section class="panel image-panel">
+      <h2>2. Image preview</h2>
+      <div class="image-stage" id="imageStage">
+        <div id="emptyState">
+          <div class="empty-icon">🔬</div>
+          <p>Your microscope image will appear here.</p>
+        </div>
+        <img id="preview" alt="Uploaded Gram stain microscope image" hidden>
+      </div>
+      <div class="button-row">
+        <button id="analyzeBtn" class="btn primary" type="button" disabled>Analyze colour</button>
+        <button id="downloadBtn" class="btn secondary" type="button" disabled>Download result</button>
+      </div>
+      <p class="hint">Tip: use a clear, well-lit microscope image with the bacteria visible. Avoid images with large coloured labels or backgrounds.</p>
+    </section>
+
+    <section class="panel results" aria-live="polite">
+      <h2>3. Colour analysis result</h2>
+      <div id="resultPlaceholder" class="result-placeholder">Upload an image and select <b>Analyze colour</b>.</div>
+      <div id="resultContent" hidden>
+        <div class="result-heading">
+          <span id="resultSwatch" class="result-swatch"></span>
+          <div><p class="muted">Estimated dominant stain colour</p><h3 id="resultTitle">—</h3></div>
+        </div>
+        <p id="resultDescription"></p>
+        <div class="meter-row">
+          <div class="meter-label"><span>Purple pixels</span><b id="purplePct">0%</b></div>
+          <div class="meter"><span id="purpleBar" class="purple-bar"></span></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>Pink pixels</span><b id="pinkPct">0%</b></div>
+          <div class="meter"><span id="pinkBar" class="pink-bar"></span></div>
+        </div>
+        <p id="confidenceText" class="confidence"></p>
+        <p class="disclaimer">Educational estimate only. Colour analysis cannot reliably identify bacteria or replace microscopy interpretation, Gram-stain quality checks, culture, or laboratory diagnosis.</p>
+      </div>
+    </section>
+
+    <section class="panel comparison">
+      <h2>Quick reference</h2>
+      <div class="compare-grid">
+        <article class="compare-card">
+          <div class="micro-image purple-image" role="img" aria-label="Illustration of purple Gram-positive cocci"></div>
+          <h3>Gram-positive</h3>
+          <p class="purple-text">Purple / violet</p>
+          <p>Retains the crystal-violet–iodine complex after decolorization because of its thick peptidoglycan cell wall.</p>
+        </article>
+        <article class="compare-card">
+          <div class="micro-image pink-image" role="img" aria-label="Illustration of pink Gram-negative bacilli"></div>
+          <h3>Gram-negative</h3>
+          <p class="pink-text">Pink / red</p>
+          <p>Is decolorized and takes up the counterstain (commonly safranin), appearing pink or red.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Gram-staining steps</h2>
+      <ol class="steps">
+        <li><b>Crystal violet</b><span>Primary stain; cells initially become purple.</span></li>
+        <li><b>Gram’s iodine</b><span>Mordant; forms a crystal-violet–iodine complex.</span></li>
+        <li><b>Decolorizer</b><span>Gram-negative cells lose the primary stain; Gram-positive cells retain it.</span></li>
+        <li><b>Safranin</b><span>Counterstain; decolorized Gram-negative cells become pink.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Gram Stain Identifier · Study aid for medical laboratory technology</footer>
+  <canvas id="analysisCanvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

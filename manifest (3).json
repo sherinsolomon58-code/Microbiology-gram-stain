@@ -1,0 +1,10 @@
+{
+  "name": "Gram Stain Identifier",
+  "short_name": "Gram Stain",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5fb",
+  "theme_color": "#49318d",
+  "description": "An educational Gram stain colour comparison tool.",
+  "icons": []
+}
